@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f7d4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Courses</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button id="back" class="icon" hidden aria-label="Retour">←</button>
+  <h1 id="title">Mes listes</h1>
+  <button id="menu" class="icon" aria-label="Sauvegarde">⋮</button>
+</header>
+<main id="view"></main>
+<form id="addForm" autocomplete="off">
+  <input id="addInput" type="text" enterkeyhint="done" required>
+  <button type="submit" aria-label="Ajouter">+</button>
+</form>
+<dialog id="dlg">
+  <h2>Sauvegarde</h2>
+  <p>Les données sont stockées sur ce téléphone. Exporte-les pour les garder ou les changer d'appareil.</p>
+  <button id="export">Exporter (fichier JSON)</button>
+  <button id="import">Importer un fichier</button>
+  <input id="file" type="file" accept="application/json" hidden>
+  <button id="close" class="ghost">Fermer</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
