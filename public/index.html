@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e5">
+  <meta name="description" content="Une liste de courses simple, privée et enregistrée sur votre ordinateur.">
+  <title>Le panier — listes de courses</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="Le panier, accueil"><span class="brand-mark" aria-hidden="true">✳</span> le panier</a>
+      <span class="local-note"><span class="status-dot"></span> privé · enregistré sur cet appareil</span>
+    </header>
+
+    <main class="layout">
+      <aside class="rail" aria-label="Vos listes">
+        <div class="rail-heading"><span class="eyebrow">AU QUOTIDIEN</span><span class="list-count" id="list-count">0</span></div>
+        <nav id="list-nav" class="list-nav" aria-label="Listes de courses"></nav>
+        <form id="new-list-form" class="new-list-form">
+          <label class="visually-hidden" for="new-list-name">Nom de la nouvelle liste</label>
+          <input id="new-list-name" name="name" type="text" maxlength="60" placeholder="Nouvelle liste…" required>
+          <button type="submit" aria-label="Créer une liste">+</button>
+        </form>
+        <p class="rail-footnote">Des listes simples, pour les emplettes du jour et celles à venir.</p>
+      </aside>
+
+      <section class="workspace" aria-live="polite">
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="illustration" aria-hidden="true">◌</span>
+          <p class="eyebrow">ON COMMENCE ?</p>
+          <h1>Une liste à la fois.</h1>
+          <p>Créez une liste dans la colonne de gauche pour préparer vos prochaines courses.</p>
+        </div>
+        <div id="list-view" hidden>
+          <div class="list-topline"><span class="eyebrow" id="list-date">VOTRE LISTE</span><div class="list-actions"><button id="rename-list" class="text-button" type="button">Renommer</button><button id="delete-list" class="text-button danger" type="button">Supprimer</button></div></div>
+          <h1 id="active-list-title">Mes courses</h1>
+          <p class="list-summary" id="list-summary">Le marché attend.</p>
+          <form id="new-item-form" class="add-item-form">
+            <label class="visually-hidden" for="new-item-name">Article</label>
+            <input id="new-item-name" name="name" type="text" maxlength="100" placeholder="Ajouter un article…" required>
+            <label class="visually-hidden" for="new-item-quantity">Quantité</label>
+            <input id="new-item-quantity" name="quantity" type="text" maxlength="24" placeholder="Qté" value="1">
+            <button type="submit">Ajouter <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="items-heading"><h2>À prendre</h2><span id="item-count" class="item-count">0 article</span></div>
+          <ul id="item-list" class="item-list"></ul>
+          <div id="all-done" class="all-done" hidden>Tout est dans le panier. Beau travail ! <span aria-hidden="true">✳</span></div>
+          <footer class="list-footer"><span>UN PASSE AU RAYON APRÈS L’AUTRE</span><span id="progress-label">0 / 0 achetés</span></footer>
+        </div>
+        <div id="notice" class="notice" role="status" hidden></div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>LE PANIER · VOTRE PETIT MÉMO DE MARCHÉ</span><span>Aucune donnée envoyée sur Internet.</span></footer>
+  </div>
+</body>
+</html>
